@@ -4,6 +4,8 @@ import { imageHosts } from './image-hosts.config.mjs';
 const nextConfig = {
   productionBrowserSourceMaps: true,
   distDir: process.env.DIST_DIR || '.next',
+  output: 'export',
+  trailingSlash: false,
 
   typescript: {
     ignoreBuildErrors: true,
@@ -16,6 +18,7 @@ const nextConfig = {
   images: {
     remotePatterns: imageHosts,
     minimumCacheTTL: 60,
+    unoptimized: true,
   }
 };
 export default nextConfig;
